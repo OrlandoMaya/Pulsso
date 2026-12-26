@@ -13,7 +13,7 @@ COPY backend/package.json backend/
 COPY frontend/package.json frontend/
 COPY packages/ui/package.json packages/ui/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm install --frozen-lockfile --filter @pulsso/frontend
+    pnpm install --frozen-lockfile --filter @pulsso/frontend --filter @pulsso/ui
 COPY packages/ui/ packages/ui/
 COPY frontend/ frontend/
 # Vacío = la app llama a /api en el mismo dominio (nginx lo reenvía al backend)
