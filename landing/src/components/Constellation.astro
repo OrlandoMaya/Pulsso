@@ -1,0 +1,72 @@
+---
+import { projects, sky } from '../data/site'
+
+const links = projects.flatMap((p) => p.stack.map((t) => ({ p: p.id, t, a: sky.projects[p.id], b: sky.stack[t] })))
+---
+
+<div class="hidden md:block" id="sky">
+  <svg viewBox="0 0 1000 480" class="w-full" role="img" aria-label="Tecnologías unidas a los proyectos donde se usan. La misma información está en la lista de cada proyecto.">
+    {
+      links.map(({ p, t, a, b }) => (
+        <line data-p={p} data-t={t} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="var(--moon)" stroke-opacity=".28" />
+      ))
+    }
+    {
+      Object.entries(sky.stack).map(([t, [x, y]]) => (
+        <g data-t={t} class="star">
+          <circle cx={x} cy={y} r="22" fill="transparent" />
+          <circle cx={x} cy={y} r="4.5" fill="var(--moon)" />
+          <text x={x} y={y < 240 ? y - 15 : y + 26} text-anchor="middle" fill="var(--moon)" font-size="16">
+            {t}
+          </text>
+        </g>
+      ))
+    }
+    {
+      projects.map((p) => {
+        const [x, y] = sky.projects[p.id]
+        return (
+          <g data-p={p.id} class="star">
+            <circle cx={x} cy={y} r="34" fill="transparent" />
+            <circle cx={x} cy={y} r="13" fill={p.planet.colors[1]} stroke="var(--space)" stroke-width="6" />
+            <text x={x + 24} y={y + 6} fill="var(--moon)" font-size="17" class="font-display" paint-order="stroke" stroke="var(--space)" stroke-width="6">
+              {p.name}
+            </text>
+          </g>
+        )
+      })
+    }
+  </svg>
+</div>
+<dl class="grid gap-5 md:hidden">
+  {
+    projects.map((p) => (
+      <div class="border-t border-moon/20 pt-4">
+        <dt class="flex items-center gap-2.5 font-display text-sm">
+          <span class="size-3 rounded-full" style={`background:${p.planet.colors[1]}`} />
+          {p.name}
+        </dt>
+        <dd class="mt-1.5 text-moon/80">{p.stack.join(', ')}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .star {
+    cursor: default;
+  }
+  line,
+  .star {
+    transition:
+      opacity 0.2s,
+      stroke-opacity 0.2s;
+  }
+  #sky :global(.dim) {
+    opacity: 0.18;
+  }
+  #sky :global(line.on) {
+    stroke: var(--beacon);
+    stroke-opacity: 1;
+  }
+</style>

@@ -11,8 +11,10 @@ WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
+COPY packages/ui/package.json packages/ui/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter @pulsso/frontend
+COPY packages/ui/ packages/ui/
 COPY frontend/ frontend/
 # Vacío = la app llama a /api en el mismo dominio (nginx lo reenvía al backend)
 ARG VITE_API_URL=

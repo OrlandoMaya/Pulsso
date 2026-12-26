@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { differenceInCalendarDays, format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { CalendarDays, CalendarPlus, ListChecks, Loader2, Plus, Repeat, Trash2, CircleDot, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -13,14 +13,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Switch } from '@/components/ui/switch'
-import { Textarea } from '@/components/ui/textarea'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+} from '@pulsso/ui/dialog'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@pulsso/ui/dropdown-menu'
+import { Input } from '@pulsso/ui/input'
+import { Label } from '@pulsso/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@pulsso/ui/select'
+import { Switch } from '@pulsso/ui/switch'
+import { Textarea } from '@pulsso/ui/textarea'
+import { ToggleGroup, ToggleGroupItem } from '@pulsso/ui/toggle-group'
 import { COLORS } from '@/lib/colors'
 import { fromKey } from '@/lib/dates'
 import {
@@ -35,7 +35,7 @@ import { shortId } from '@/lib/diagram'
 import { lastDayKey } from '@/lib/multiday'
 import { WEEKDAYS, weekdayOf } from '@/lib/recurrence'
 import type { CalendarEvent, Task } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useCalendarActions, type EditorTarget } from './editor-context'
 import { useCalendars, useDeleteItem, useEvent, useSaveEvent, useSaveTask, useTask } from './queries'
 

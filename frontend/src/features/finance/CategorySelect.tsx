@@ -1,6 +1,6 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@pulsso/ui/select'
 import { COLORS } from '@/lib/colors'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useExpenseCategories } from './queries'
 
 const NONE = 'none'

@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
 import { CALENDAR_COLORS, COLORS } from '@/lib/colors'
 import type { CalendarColor } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 
 /** Selector de color (categorías del calendario y de finanzas) */
 export function ColorPicker({

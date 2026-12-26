@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core'
 import { Download, Smartphone } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 
 // Lo sirve nginx (frontend/downloads, generado con pnpm android:apk); no pasa por la API
 const APK_URL = '/downloads/pulsso.apk'

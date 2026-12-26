@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -8,9 +8,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+} from '@pulsso/ui/dialog'
+import { Input } from '@pulsso/ui/input'
+import { Label } from '@pulsso/ui/label'
 import type { Calendar, CalendarColor } from '@/lib/types'
 import { ColorPicker } from './ColorPicker'
 import { useCalendarUsage, useDeleteCalendar, useSaveCalendar } from './queries'

@@ -4,11 +4,12 @@
   "packageManager": "pnpm@10.33.0",
   "scripts": {
     "dev:api": "pnpm --filter @pulsso/backend start:dev",
+    "dev:landing": "pnpm --filter @pulsso/landing dev",
     "dev:web": "pnpm --filter @pulsso/frontend dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
-    "format": "prettier --write \"frontend/src/**/*.{ts,tsx,css}\" \"backend/{src,test}/**/*.ts\""
+    "format": "prettier --write \"frontend/src/**/*.{ts,tsx,css}\" \"{landing,packages/ui}/src/**/*.{ts,tsx,css}\" \"backend/{src,test}/**/*.ts\""
   },
   "engines": {
     "node": ">=20"

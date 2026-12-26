@@ -16,7 +16,7 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { toast } from 'sonner'
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@pulsso/ui/sheet'
 import { api } from '@/lib/api'
 import { toKey } from '@/lib/dates'
 import { canConnect, flowStatuses, nextToStart, shortId } from '@/lib/diagram'

@@ -6,7 +6,7 @@ import { COLORS } from '@/lib/colors'
 import { durationMinutes, eachDay, fromKey, hhmm, minutesOfDay, toKey } from '@/lib/dates'
 import { layoutOverlaps } from '@/lib/overlap'
 import type { AgendaDay, AgendaEvent } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useCalendarActions } from '../editor-context'
 import { ItemCheckbox } from '../ItemCheckbox'
 import { useNow } from '../navigation'
@@ -90,7 +90,7 @@ export function WeekView({
                     <span
                       className={cn(
                         'text-xs font-medium tracking-wide uppercase',
-                        today ? 'text-foreground' : 'text-muted-foreground',
+                        today ? 'text-pulse' : 'text-muted-foreground',
                       )}
                     >
                       {format(d, 'EEE', { locale: es }).replace('.', '')}
@@ -216,8 +216,8 @@ export function WeekView({
                       className="pointer-events-none absolute right-0 -left-[5px] z-20 flex items-center"
                       style={{ top: (minutesOfDay(now) / 60) * HOUR - 4 }}
                     >
-                      <span className="size-[9px] rounded-full bg-red-500" />
-                      <span className="h-0.5 flex-1 bg-red-500" />
+                      <span className="flow-heartbeat size-[9px] rounded-full bg-pulse" />
+                      <span className="h-0.5 flex-1 bg-pulse" />
                     </div>
                   )}
                 </div>

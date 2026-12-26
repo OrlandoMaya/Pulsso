@@ -1,0 +1,275 @@
+---
+import { buttonVariants } from '@pulsso/ui/button'
+import { Logo } from '@pulsso/ui/logo'
+import Constellation from '../components/Constellation.astro'
+import Poster from '../components/Poster.astro'
+import Scene from '../components/Scene'
+import { log, projects, site } from '../data/site'
+import Base from '../layouts/Base.astro'
+
+const sections = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'bitacora', label: 'Bitácora' },
+  { id: 'herramientas', label: 'Herramientas' },
+  { id: 'contacto', label: 'Contacto' },
+]
+const wrap = 'mx-auto w-full max-w-[1320px] px-5 sm:px-10 lg:pr-44'
+const h2 = 'font-display text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.1] font-medium text-balance'
+const enter = { href: site.app, 'data-enter': true }
+---
+
+<Base>
+  <a href="#proyectos" class="sr-only z-50 rounded-md bg-beacon px-4 py-2 text-space focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Saltar a los proyectos</a>
+
+  <div class="fixed inset-0 -z-10 bg-space" aria-hidden="true">
+    <Poster />
+    <div id="scene" class="absolute inset-0 opacity-0 transition-opacity duration-1000"><Scene client:only="react" /></div>
+  </div>
+  <div id="curtain" class="pointer-events-none fixed inset-0 z-40 bg-space opacity-0" aria-hidden="true"></div>
+
+  <header class="fixed inset-x-0 top-0 z-30 bg-linear-to-b from-space/90 to-transparent">
+    <div class="mx-auto flex h-18 max-w-[1320px] items-center gap-2 px-5 sm:px-10">
+      <a href="#inicio" class="mr-auto rounded-md" aria-label="Pulsso, ir al inicio"><Logo /></a>
+      <nav aria-label="Principal" class="hidden items-center sm:flex">
+        <a href="#proyectos" class={buttonVariants({ variant: 'ghost' })}>Proyectos</a>
+        <a href="#contacto" class={buttonVariants({ variant: 'ghost' })}>Contacto</a>
+      </nav>
+      <a {...enter} class={buttonVariants({ variant: 'outline', class: 'bg-space/60' })}>Entrar</a>
+    </div>
+  </header>
+
+  <nav aria-label="Escenas" id="dots" class="fixed top-1/2 right-8 z-30 hidden -translate-y-1/2 lg:block">
+    <ol class="flex flex-col items-end">
+      {
+        sections.map((s) => (
+          <li>
+            <a href={`#${s.id}`} class="group flex h-10 items-center gap-3 rounded-md px-1 text-sm">
+              <span class="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[current=true]:opacity-100">{s.label}</span>
+              <span class="h-px w-5 bg-moon/50 transition-all group-hover:w-8 group-aria-[current=true]:h-0.5 group-aria-[current=true]:w-10 group-aria-[current=true]:bg-beacon" />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <main>
+    <section id="inicio" data-scene class="relative flex min-h-svh items-center">
+      <div class="absolute inset-x-0 bottom-0 -z-1 h-[62svh] bg-linear-to-t from-space via-space/75 to-transparent sm:hidden" aria-hidden="true"></div>
+      <div class={`${wrap} pt-20 pb-[38svh] max-sm:self-end max-sm:pt-[46svh] max-sm:pb-14`}>
+        <h1 class="max-w-[9ch] font-display text-[clamp(2.6rem,8.2vw,7rem)] leading-[1.02] font-medium">{site.name}</h1>
+        <p class="mt-5 max-w-[34ch] text-lg text-moon sm:text-xl">{site.role}</p>
+        <a href="#proyectos" class={buttonVariants({ size: 'lg', class: 'mt-8 h-12 px-7 text-base' })}>Ver proyectos</a>
+      </div>
+    </section>
+
+    <section id="proyectos" data-scene class="relative flex min-h-[115svh] items-center overflow-x-clip py-24" aria-labelledby="t-proyectos">
+      <div class="absolute inset-0 -z-1 bg-linear-to-t from-space via-space/70 via-45% to-transparent sm:bg-linear-to-r sm:via-space/60" aria-hidden="true"></div>
+      <div class={wrap}>
+        <h2 id="t-proyectos" class="text-lg text-moon/80 max-sm:mb-[38svh]" data-reveal>Cuatro proyectos en órbita</h2>
+        <div class="mt-4 grid" id="panels">
+          {
+            projects.map((p, i) => (
+              <article
+                id={`p-${p.id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${p.id}`}
+                class:list={['panel col-start-1 row-start-1 max-w-[35rem]', i > 0 && 'off']}
+              >
+                <h3 class="relative font-display text-[clamp(1.9rem,5vw,3.75rem)] leading-[1.05] font-medium">
+                  {p.name}
+                </h3>
+                <p class="mt-3 text-xl">{p.tagline}</p>
+                <div class="mt-6 grid gap-4 leading-relaxed text-moon/85">
+                  <p>{p.problem}</p>
+                  <p>{p.work}</p>
+                </div>
+                <p class="mt-5 text-moon/85">{p.stack.join('  /  ')}</p>
+                <div class="mt-7 flex min-h-11 items-center gap-4">
+                  {p.url ? (
+                    <a href={p.url} class={buttonVariants({ class: 'h-11 px-6' })}>Abrir {p.name}</a>
+                  ) : (
+                    <span class="rounded-md border border-moon/40 px-4 py-2 text-sm">{p.status}</span>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <div role="tablist" aria-label="Elegir proyecto" id="tabs" class="mt-10 grid max-w-[46rem] grid-cols-4 gap-2 sm:gap-3">
+          {
+            projects.map((p, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${p.id}`}
+                aria-controls={`p-${p.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                class="group flex cursor-pointer flex-col items-center gap-2 rounded-lg bg-space/50 px-1 py-3 text-xs transition-colors hover:bg-moon/10 aria-selected:bg-moon/12 aria-selected:bracket sm:flex-row sm:gap-3 sm:px-4 sm:text-sm"
+              >
+                <span
+                  class="size-8 shrink-0 rounded-full transition-transform group-aria-selected:scale-115"
+                  style={`background:radial-gradient(circle at 30% 25%, ${p.planet.colors[2]}, ${p.planet.colors[1]} 45%, ${p.planet.colors[0]} 85%)`}
+                />
+                <span class="max-w-full truncate">{p.name}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="bitacora" data-scene class="flex min-h-[110svh] items-start pt-32 pb-[36svh]" aria-labelledby="t-bitacora">
+      <div class={`${wrap} grid gap-12 lg:grid-cols-2 lg:gap-20`}>
+        <div data-reveal>
+          <h2 id="t-bitacora" class={h2}>Aprendo construyendo cosas que se usan</h2>
+          {site.about.map((t) => <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-moon/90">{t}</p>)}
+        </div>
+        <ol class="self-end rounded-xl bg-space/75 py-2 shadow-[0_0_36px_28px_color-mix(in_oklch,var(--space)_75%,transparent)]" data-reveal>
+          {
+            log.map((l) => (
+              <li class="grid gap-1 border-b border-moon/20 py-4 last:border-0 sm:grid-cols-[8.5rem_1fr]">
+                <time datetime={l.date} class="text-beacon">{l.label}</time>
+                <span>{l.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="herramientas" data-scene class="flex min-h-svh items-center py-28" aria-labelledby="t-herramientas">
+      <div class={wrap}>
+        <h2 id="t-herramientas" class={h2} data-reveal>Cada herramienta, unida a lo que hizo posible</h2>
+        <div class="mt-10" data-reveal><Constellation /></div>
+      </div>
+    </section>
+
+    <section id="contacto" data-scene class="flex min-h-svh flex-col justify-end text-center" aria-labelledby="t-contacto">
+      <div class={`${wrap} lg:px-44`} data-reveal>
+        <h2 id="t-contacto" class={`${h2} mx-auto max-w-[18ch]`}>¿Construimos algo juntos?</h2>
+        <p class="mx-auto mt-4 max-w-[44ch] text-lg text-moon/90">Mira el código en GitHub o entra a Pulsso, la aplicación donde reúno todo.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a {...enter} class={buttonVariants({ size: 'lg', class: 'h-12 px-8 text-base' })}>Entrar a Pulsso</a>
+          <a href={site.github} rel="me" class={buttonVariants({ variant: 'outline', size: 'lg', class: 'h-12 bg-space/60 px-8 text-base' })}>Ver GitHub</a>
+        </div>
+      </div>
+      <footer class="mt-24 border-t border-moon/20 py-6 text-sm text-moon/75">© {new Date().getFullYear()} {site.name}</footer>
+    </section>
+  </main>
+
+  <noscript><style is:inline>.panel.off { display: block !important; grid-row: auto !important; margin-top: 4rem; } #tabs { display: none !important; }</style></noscript>
+</Base>
+
+<style is:global>
+  .flying #poster { opacity: 0; }
+  .flying #scene { opacity: 1; }
+  .panel { transition: opacity 0.35s, translate 0.35s, visibility 0.35s; }
+  .panel.off { opacity: 0; visibility: hidden; translate: -24px 0; }
+  @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  import { flight } from '../lib/flight'
+
+  gsap.registerPlugin(ScrollTrigger)
+  const all = <T extends Element>(q: string) => [...document.querySelectorAll<T>(q)]
+
+  // ── Scroll → escena: 1,5 significa a mitad de camino entre la segunda y la tercera
+  const scenes = all<HTMLElement>('[data-scene]')
+  const dots = all<HTMLAnchorElement>('#dots a')
+  let current = -1
+  const track = () => {
+    const y = scrollY
+    let i = 0
+    while (i < scenes.length - 1 && scenes[i + 1].offsetTop <= y) i++
+    const next = scenes[i + 1]
+    let s = i
+    if (next) {
+      // La cámara viaja durante la última pantalla de cada sección; antes se queda quieta para leer
+      const from = Math.max(scenes[i].offsetTop, next.offsetTop - innerHeight)
+      s += Math.min(1, Math.max(0, (y - from) / (next.offsetTop - from)))
+    }
+    flight.scene = s
+    const near = Math.round(s)
+    if (near === current) return
+    current = near
+    dots.forEach((d, n) => d.setAttribute('aria-current', String(n === near)))
+  }
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: track, onRefresh: track })
+  track()
+
+  // ── Textos que entran, solo si no se pidió menos movimiento
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('#inicio h1, #inicio p, #inicio .mt-8', { y: 28, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' })
+    for (const el of all('[data-reveal]'))
+      gsap.from(el, { y: 44, opacity: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } })
+  })
+
+  // ── Selector de proyectos
+  const tabs = all<HTMLButtonElement>('#tabs [role=tab]')
+  const panels = all<HTMLElement>('#panels .panel')
+  const choose = (n: number, focus = false) => {
+    flight.project = n
+    tabs.forEach((t, i) => {
+      t.setAttribute('aria-selected', String(i === n))
+      t.tabIndex = i === n ? 0 : -1
+    })
+    panels.forEach((p, i) => p.classList.toggle('off', i !== n))
+    if (focus) tabs[n].focus()
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => choose(i))
+    t.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]
+      if (to === undefined) return
+      e.preventDefault()
+      choose((to + tabs.length) % tabs.length, true)
+    })
+  })
+
+  // ── Constelación: al señalar una estrella se encienden sus uniones
+  const parts = all<SVGElement>('#sky [data-p], #sky [data-t]')
+  const lines = all<SVGLineElement>('#sky line')
+  for (const star of all<SVGElement>('#sky .star')) {
+    const { p, t } = star.dataset
+    star.addEventListener('pointerenter', () => {
+      const on = lines.filter((l) => (p ? l.dataset.p === p : l.dataset.t === t))
+      const keep = new Set(on.flatMap((l) => [l.dataset.p, l.dataset.t]))
+      for (const el of parts) {
+        const lit = el.tagName === 'line' ? on.includes(el as SVGLineElement) : keep.has(el.dataset.p ?? el.dataset.t)
+        el.classList.toggle('dim', !lit)
+        if (el.tagName === 'line') el.classList.toggle('on', lit)
+      }
+    })
+    star.addEventListener('pointerleave', () => parts.forEach((el) => el.classList.remove('dim', 'on')))
+  }
+
+  // ── Entrar: la cámara cae en el púlsar y la app abre sobre el mismo negro
+  const curtain = document.querySelector('#curtain')
+  for (const a of all<HTMLAnchorElement>('[data-enter]'))
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      if (!document.documentElement.classList.contains('flying')) return
+      e.preventDefault()
+      flight.scene = scenes.length - 1
+      gsap.to('main, header, #dots', { opacity: 0, duration: 0.25 })
+      gsap
+        .timeline({ onComplete: () => location.assign(a.href) })
+        .to(flight, { dive: 1, duration: 0.65, ease: 'power2.in' })
+        .to(curtain, { opacity: 1, duration: 0.2 }, 0.45)
+    })
+  // Al volver con «atrás», la página puede venir de la memoria con la cortina cerrada
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return
+    flight.dive = 0
+    gsap.set('main, header, #dots', { opacity: 1 })
+    gsap.set(curtain, { opacity: 0 })
+    track()
+  })
+</script>

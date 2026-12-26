@@ -10,3 +10,9 @@ calendar-api.pulsso.online {
 	encode zstd gzip
 	reverse_proxy pulsso-backend:4000
 }
+
+# Portafolio (servicio landing). Necesita el registro A de pulsso.online hacia el servidor.
+pulsso.online {
+	encode zstd gzip
+	reverse_proxy pulsso-landing:80
+}

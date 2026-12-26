@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { ChevronLeft, ChevronRight, LogOut, Menu, Wallet, Workflow } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,9 +8,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from '@pulsso/ui/dropdown-menu'
 import { rangeTitle, toKey, type View } from '@/lib/dates'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useAuth } from '../auth/auth-context'
 import { useTheme } from '../theme/theme-context'
 import { THEME_OPTIONS } from '../theme/theme-options'
@@ -46,7 +46,7 @@ export function Toolbar({ section, view, date, subtitle, onToday, onShift, onMen
       </Button>
       {section ? (
         <div className="order-last flex w-full min-w-0 flex-col px-1 sm:order-none sm:w-auto sm:px-0">
-          <h1 className="truncate text-lg font-semibold tracking-tight sm:text-xl">{SECTION[section].title}</h1>
+          <h1 className="truncate font-display text-base font-medium sm:text-lg">{SECTION[section].title}</h1>
           <span className="hidden text-xs text-muted-foreground sm:block">{SECTION[section].hint}</span>
         </div>
       ) : (

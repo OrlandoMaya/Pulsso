@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router'
-import { Toaster } from '@/components/ui/sonner'
+import { Toaster } from '@pulsso/ui/sonner'
 import { ApiError } from '@/lib/api'
 import { toKey } from '@/lib/dates'
 import { AuthProvider } from './features/auth/AuthProvider'

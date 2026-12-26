@@ -1,5 +1,5 @@
 import { Wallet } from 'lucide-react'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Skeleton } from '@pulsso/ui/skeleton'
 import { formatMoney } from '@/lib/money'
 import { AddExpense } from './AddExpense'
 import { ExpenseRow } from './ExpenseRow'

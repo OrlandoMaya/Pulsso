@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { AlertCircle, ArrowLeft, Check, CloudOff, Loader2, MoreHorizontal, Trash2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -9,13 +9,13 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Progress } from '@/components/ui/progress'
-import { Skeleton } from '@/components/ui/skeleton'
+} from '@pulsso/ui/dialog'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@pulsso/ui/dropdown-menu'
+import { Progress } from '@pulsso/ui/progress'
+import { Skeleton } from '@pulsso/ui/skeleton'
 import { COLORS } from '@/lib/colors'
 import type { Project } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { CalendarActionsContext, type CalendarActions, type EditorTarget } from '../calendar/editor-context'
 import { EditorDialog } from '../calendar/EditorDialog'
 import { useCalendars } from '../calendar/queries'

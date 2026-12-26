@@ -1,6 +1,6 @@
-import { Checkbox } from '@/components/ui/checkbox'
+import { Checkbox } from '@pulsso/ui/checkbox'
 import type { AgendaTask } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useToggleCompletion } from './queries'
 
 /** Casilla para tachar una tarea en un día concreto (los eventos no se tachan) */

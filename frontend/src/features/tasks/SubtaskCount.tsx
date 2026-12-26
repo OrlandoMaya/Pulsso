@@ -1,5 +1,5 @@
 import type { AgendaTask } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 
 /** "1/3": subtareas hechas, para las vistas compactas (semana y mes) */
 export function SubtaskCount({ task, className }: { task: AgendaTask; className?: string }) {

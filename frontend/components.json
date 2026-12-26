@@ -12,8 +12,8 @@
   },
   "aliases": {
     "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
+    "utils": "@pulsso/ui/utils",
+    "ui": "@pulsso/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },

@@ -1,0 +1,95 @@
+/*
+ * Tema del ecosistema Pulsso: landing, Pulsso y Devotion.
+ * Este es el original. Devotion vive en otro repositorio y tiene una copia (pulsar.css):
+ * tras cambiar este archivo, ejecuta «pnpm --filter @pulsso/ui sync».
+ *
+ * El color pulse significa «ahora»: hoy, la hora actual, lo que está en curso y la acción
+ * principal. No se usa como adorno. Los errores van en destructive.
+ */
+:root {
+  --radius: 0.75rem;
+  --background: #f7f7f9;
+  --foreground: #17151d;
+  --card: #ffffff;
+  --card-foreground: #17151d;
+  --popover: #ffffff;
+  --popover-foreground: #17151d;
+  --primary: #0b6b70;
+  --primary-foreground: #ffffff;
+  --secondary: #ebeaef;
+  --secondary-foreground: #17151d;
+  --muted: #ebeaef;
+  --muted-foreground: #5f5a68;
+  --accent: #e3f1f1;
+  --accent-foreground: #17151d;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #dddbe3;
+  --input: #8b8595;
+  --ring: #0b6b70;
+  --sidebar: #f0eff3;
+  /* Marca: iguales en claro y oscuro (logo y panel de acceso) */
+  --space: #0c0b10;
+  --moon: #f3f0ec;
+  --beacon: #8ae3e1;
+  /* Lo que pasa ahora */
+  --pulse: #0b6b70;
+}
+
+.dark {
+  --background: #0c0b10;
+  --foreground: #f3f0ec;
+  --card: #16141c;
+  --card-foreground: #f3f0ec;
+  --popover: #1b1922;
+  --popover-foreground: #f3f0ec;
+  --primary: #8ae3e1;
+  --primary-foreground: #0c0b10;
+  --secondary: #2a2733;
+  --secondary-foreground: #f3f0ec;
+  --muted: #2a2733;
+  --muted-foreground: #b3adba;
+  --accent: #2a2733;
+  --accent-foreground: #f3f0ec;
+  --destructive: #ff7d6b;
+  --destructive-foreground: #0c0b10;
+  --border: #34303d;
+  --input: #77707f;
+  --ring: #8ae3e1;
+  --sidebar: #121017;
+  --pulse: #8ae3e1;
+}
+
+@theme inline {
+  --color-pulse: var(--pulse);
+  --color-space: var(--space);
+  --color-moon: var(--moon);
+  --color-beacon: var(--beacon);
+  --font-display: 'Unbounded Variable', 'Geist Variable', ui-sans-serif, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+}

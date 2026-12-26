@@ -2,7 +2,7 @@ import { Sparkles } from 'lucide-react'
 import { COLORS } from '@/lib/colors'
 import { isMultiDay, rangeLabel } from '@/lib/multiday'
 import type { AgendaEvent } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useCalendarActions } from './editor-context'
 
 /**

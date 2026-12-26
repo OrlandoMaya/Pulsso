@@ -1,5 +1,5 @@
 import type { NodeType } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 
 export const NODE_MIME = 'application/pulsso-node'
 

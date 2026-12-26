@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { Check } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Logo } from '../calendar/Logo'
+import { cn } from '@pulsso/ui/utils'
+import { Logo } from '@pulsso/ui/logo'
 import { ThemeToggle } from '../theme/ThemeToggle'
+import { PulsarScene } from './PulsarScene'
 
 /** Marco común de las pantallas sin sesión: panel de marca a la izquierda y el formulario a la derecha */
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
@@ -14,7 +15,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
         <div className="flex w-full max-w-[380px] flex-col gap-6">
           <Logo className="lg:hidden" />
           <div className="flex flex-col gap-1.5">
-            <h1 className="text-[26px] font-semibold tracking-tight">{title}</h1>
+            <h1 className="font-display text-2xl leading-tight font-medium">{title}</h1>
             <p className="text-sm text-muted-foreground">{subtitle}</p>
           </div>
           {children}
@@ -42,16 +43,17 @@ function BrandPanel() {
     { title: 'Planear la semana', done: false },
   ]
   return (
-    <div className="hidden w-[min(640px,45vw)] shrink-0 flex-col justify-between bg-zinc-900 p-14 text-zinc-50 lg:flex dark:border-r dark:bg-zinc-900/60">
-      <Logo inverted />
-      <div className="flex flex-col gap-7">
-        <div className="flex w-[380px] max-w-full flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-[18px]">
+    <div className="relative hidden w-[min(640px,45vw)] shrink-0 flex-col justify-between overflow-hidden bg-space p-14 text-moon lg:flex dark:border-r">
+      <PulsarScene />
+      <Logo className="relative" />
+      <div className="relative flex flex-col gap-7">
+        <div className="flex w-[380px] max-w-full flex-col gap-3 rounded-2xl border border-white/15 bg-space/80 p-[18px]">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Hoy</span>
             <span className="font-mono text-xs opacity-60">2/3</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-white/15">
-            <div className="h-full w-2/3 rounded-full bg-zinc-50" />
+            <div className="h-full w-2/3 rounded-full bg-beacon" />
           </div>
           <ul className="flex flex-col gap-2 text-sm">
             {items.map((it) => (
@@ -59,7 +61,7 @@ function BrandPanel() {
                 <span
                   className={cn(
                     'grid size-4 place-items-center rounded-[4px]',
-                    it.done ? 'bg-zinc-50 text-zinc-900' : 'border border-white/40',
+                    it.done ? 'bg-beacon text-space' : 'border border-white/40',
                   )}
                 >
                   {it.done && <Check className="size-3" strokeWidth={3} />}
@@ -70,18 +72,18 @@ function BrandPanel() {
           </ul>
         </div>
         <div className="flex flex-col gap-2.5">
-          <h2 className="text-4xl leading-tight font-semibold tracking-tight">
+          <h2 className="font-display text-3xl leading-tight font-medium">
             Tu semana, tus rutinas.
             <br />
             Todo en un solo lugar.
           </h2>
-          <p className="max-w-[440px] text-base leading-relaxed opacity-60">
+          <p className="max-w-[440px] text-base leading-relaxed text-moon/80">
             Organiza eventos, tacha tus hábitos diarios y mira tu progreso día a día. Tu calendario es privado: solo tú
             lo ves.
           </p>
         </div>
       </div>
-      <span className="text-[13px] opacity-50">© {new Date().getFullYear()} Pulsso</span>
+      <span className="relative text-[13px] text-moon/70">© {new Date().getFullYear()} Pulsso</span>
     </div>
   )
 }

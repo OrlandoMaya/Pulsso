@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AlertCircle, Plus } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import { shiftDate, toKey, visibleRange, type View } from '@/lib/dates'
 import type { AgendaDay } from '@/lib/types'
 import { DayDialog } from './DayDialog'

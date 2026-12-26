@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { Plus, X } from 'lucide-react'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Checkbox } from '@pulsso/ui/checkbox'
 import { shortId } from '@/lib/diagram'
 import type { AgendaTask } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { usePatchTask, useToggleSubtask } from '../calendar/queries'
 
 /** Subtareas de una tarea en un día: se tachan, se editan en línea y se agregan aquí mismo */

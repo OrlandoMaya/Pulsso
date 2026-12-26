@@ -7,6 +7,8 @@ Monorepo con **pnpm workspaces**:
 ```
 backend/    # API: NestJS + MongoDB Atlas (Mongoose) + JWT
 frontend/   # App: React 19 + Vite + Tailwind v4 + shadcn/ui
+landing/    # Portafolio público: Astro + Three.js + GSAP (textos en src/data/site.ts)
+packages/ui # Tema, letras y componentes compartidos por la app y la landing
 ```
 
 ## Requisitos
@@ -29,9 +31,15 @@ pnpm install
 cp backend/.env.example backend/.env   # pega tu MONGODB_URI y un JWT_SECRET largo
 pnpm dev:api                           # API en http://localhost:4000/api
 pnpm dev:web                           # App en http://localhost:4040 (reenvía /api al backend)
+pnpm dev:landing                       # Portafolio en http://localhost:4050
 ```
 
 Abre http://localhost:4040, crea tu cuenta y listo.
+
+### Tema compartido
+
+Los colores y las letras se cambian en `packages/ui/src/theme.css` y `fonts.css`. Devotion está en otro repositorio y
+usa una copia; con los dos proyectos en la misma carpeta, `pnpm --filter @pulsso/ui sync` la actualiza.
 
 ### Variables del backend (`backend/.env`)
 

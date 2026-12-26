@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site'
+import '../styles/global.css'
+
+const title = `${site.name}, portafolio`
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#0c0b10" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:locale" content="es_CO" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

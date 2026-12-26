@@ -64,6 +64,15 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # Portafolio público (estático). Sin puerto: entra por Caddy, ver deploy/edge-caddy.caddy
+  landing:
+    build:
+      context: .
+      dockerfile: landing/Dockerfile
+      args:
+        PUBLIC_APP_URL: https://${WEB_DOMAIN}
+    restart: unless-stopped
+
 volumes:
   caddy_data:
   caddy_config:

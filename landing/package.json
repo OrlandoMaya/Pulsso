@@ -1,0 +1,31 @@
+{
+  "name": "@pulsso/landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4050",
+    "build": "astro check && astro build",
+    "preview": "astro preview --port 4050",
+    "lint": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@pulsso/ui": "workspace:*",
+    "@react-three/fiber": "^9.8.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/three": "^0.188.0",
+    "typescript": "~5.8.3"
+  }
+}

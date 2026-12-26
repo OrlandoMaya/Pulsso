@@ -11,30 +11,30 @@ import {
   Trash2,
   Workflow,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Button } from '@pulsso/ui/button'
+import { Checkbox } from '@pulsso/ui/checkbox'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { Progress } from '@/components/ui/progress'
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
+} from '@pulsso/ui/dropdown-menu'
+import { Progress } from '@pulsso/ui/progress'
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@pulsso/ui/sheet'
 import { LogOut } from 'lucide-react'
 import { DownloadAppCard } from '../app-download/DownloadApp'
 import { useAuth } from '../auth/auth-context'
 import { useTheme } from '../theme/theme-context'
 import { THEME_OPTIONS } from '../theme/theme-options'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Skeleton } from '@pulsso/ui/skeleton'
 import { COLORS } from '@/lib/colors'
 import { toKey, type View } from '@/lib/dates'
 import type { AgendaRange, Calendar } from '@/lib/types'
 import type { Kind, Recurrence } from '@/lib/event-types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useCalendarActions } from './editor-context'
-import { Logo } from './Logo'
+import { Logo } from '@pulsso/ui/logo'
 import { CategoryDialog, DeleteCategoryDialog } from './CategoryDialogs'
 import { MiniCalendar } from './MiniCalendar'
 import { useCalendars, useToggleCalendar } from './queries'

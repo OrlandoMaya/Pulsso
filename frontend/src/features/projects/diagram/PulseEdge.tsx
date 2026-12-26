@@ -1,6 +1,6 @@
 import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath, type EdgeProps } from '@xyflow/react'
 import { edgeState } from '@/lib/diagram'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useDiagram } from './context'
 import type { FlowEdge } from './types'
 

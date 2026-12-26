@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+@import '@pulsso/ui/fonts.css';
+@import '@pulsso/ui/theme.css';
+
+/* Clases que usan los componentes compartidos */
+@source '../../../packages/ui/src';
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-space;
+    color-scheme: dark;
+    scrollbar-color: var(--border) var(--space);
+  }
+  body {
+    @apply font-sans text-foreground antialiased;
+    overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Esquinas de visor alrededor de una ficha */
+@utility bracket {
+  --c: color-mix(in oklch, var(--moon) 55%, transparent);
+  --l: linear-gradient(var(--c) 0 0);
+  background-image: var(--l), var(--l), var(--l), var(--l);
+  background-position:
+    0 0,
+    0 0,
+    100% 100%,
+    100% 100%;
+  background-size:
+    18px 1px,
+    1px 18px,
+    18px 1px,
+    1px 18px;
+  background-repeat: no-repeat;
+}
+
+/* En vertical solo se ve la derecha del cielo: el púlsar se corre para quedar dentro */
+@media (max-aspect-ratio: 4/5) {
+  .poster-pulsar {
+    transform: translate(180px, -90px);
+  }
+}
+
+.poster-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 3.2s ease-out infinite;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* En vertical solo se ve la derecha del cielo: el púlsar se corre para quedar dentro */
+  @media (max-aspect-ratio: 4/5) {
+    .poster-pulsar {
+      transform: translate(180px, -90px);
+    }
+  }
+
+  .poster-ring {
+    animation: none;
+    opacity: 0;
+  }
+}

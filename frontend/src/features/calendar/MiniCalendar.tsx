@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { addMonths, format, isSameDay, isSameMonth, isToday, startOfMonth } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import { capitalize, eachDay, visibleRange, type View } from '@/lib/dates'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 
 const DOW = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do']
 

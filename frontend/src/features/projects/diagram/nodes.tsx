@@ -3,7 +3,7 @@ import { CalendarDays, Check, ListChecks, StickyNote } from 'lucide-react'
 import { nextStatus, STATUS_LABEL } from '@/lib/diagram'
 import { COLORS } from '@/lib/colors'
 import type { NodeStatus } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useDiagram } from './context'
 import { scheduleLabel } from './schedule-label'
 import type { ElementNode } from './types'
@@ -51,7 +51,7 @@ export function StatusButton({ id, status, size = 'md' }: { id: string; status: 
         size === 'md' ? 'size-5' : 'size-6',
         status === 'pending' && 'border-flow-ready/60 hover:border-flow-active',
         status === 'in_progress' && 'flow-heartbeat border-flow-active bg-flow-active/15',
-        status === 'done' && 'border-flow-done bg-flow-done text-white dark:text-zinc-950',
+        status === 'done' && 'border-flow-done bg-flow-done text-white dark:text-space',
       )}
     >
       {status === 'in_progress' && <span className="size-2 rounded-full bg-flow-active" />}

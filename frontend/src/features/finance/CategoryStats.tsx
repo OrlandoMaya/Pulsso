@@ -2,7 +2,7 @@ import { AlertTriangle, CircleCheck } from 'lucide-react'
 import { COLORS } from '@/lib/colors'
 import { formatMoney } from '@/lib/money'
 import type { CategoryStat } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 
 /** Aviso con las categorías que pasaron su presupuesto (icono + texto, no solo color) */
 export function OverBudgetAlert({ stats, monthName }: { stats: CategoryStat[]; monthName: string }) {

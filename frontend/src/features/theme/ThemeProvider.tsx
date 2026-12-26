@@ -33,7 +33,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.colorScheme = resolved
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', resolved === 'dark' ? '#09090b' : '#ffffff')
+      ?.setAttribute('content', resolved === 'dark' ? '#0c0b10' : '#f7f7f9')
   }, [resolved])
 
   const value = useMemo(

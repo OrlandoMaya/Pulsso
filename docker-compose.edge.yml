@@ -18,6 +18,12 @@ services:
       edge:
         aliases: [pulsso-frontend]
 
+  landing:
+    networks:
+      default:
+      edge:
+        aliases: [pulsso-landing]
+
 networks:
   edge:
     external: true

@@ -1,0 +1,28 @@
+---
+/** Cielo fijo: se ve mientras llega el 3D y se queda si el equipo no puede con él o se pidió menos movimiento */
+let s = 77
+const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647
+const stars = Array.from({ length: 130 }, () => [rnd() * 1600, rnd() * 900, 0.5 + rnd() * 1.2, 0.25 + rnd() * 0.6])
+---
+
+<svg id="poster" class="absolute inset-0 size-full transition-opacity duration-1000" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="mars" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f08a55"></stop>
+      <stop offset="1" stop-color="#6e2614"></stop>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#8ae3e1" stop-opacity=".5"></stop>
+      <stop offset="1" stop-color="#8ae3e1" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <g fill="#f3f0ec">
+    {stars.map(([x, y, r, o]) => <circle cx={x.toFixed()} cy={y.toFixed()} r={r.toFixed(1)} opacity={o.toFixed(2)} />)}
+  </g>
+  <g class="poster-pulsar">
+  <circle cx="1230" cy="330" r="190" fill="url(#glow)"></circle>
+  <circle cx="1230" cy="330" r="60" class="poster-ring" fill="none" stroke="#8ae3e1"></circle>
+  <circle cx="1230" cy="330" r="17" fill="#fff"></circle>
+  </g>
+  <circle cx="1130" cy="1420" r="760" fill="url(#mars)"></circle>
+</svg>

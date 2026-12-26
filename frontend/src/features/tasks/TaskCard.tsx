@@ -16,7 +16,7 @@ import {
   Workflow,
   X,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,11 +26,11 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from '@pulsso/ui/dropdown-menu'
 import { COLORS } from '@/lib/colors'
 import { fromKey, toKey } from '@/lib/dates'
 import type { AgendaTask } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useCalendarActions } from '../calendar/editor-context'
 import { ItemCheckbox } from '../calendar/ItemCheckbox'
 import { Subtasks } from './Subtasks'

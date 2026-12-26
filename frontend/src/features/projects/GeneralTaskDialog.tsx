@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useNavigate } from 'react-router'
 import { ListTodo, Loader2, Workflow } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@pulsso/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -12,14 +12,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Textarea } from '@/components/ui/textarea'
+} from '@pulsso/ui/dialog'
+import { Input } from '@pulsso/ui/input'
+import { Label } from '@pulsso/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@pulsso/ui/select'
+import { Textarea } from '@pulsso/ui/textarea'
 import { COLORS } from '@/lib/colors'
 import type { GeneralTask } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@pulsso/ui/utils'
 import { useCalendars } from '../calendar/queries'
 import { useCreateGeneralTask, usePatchGeneralTask } from './queries'
 
