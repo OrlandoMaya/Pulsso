@@ -5,6 +5,8 @@
   "scripts": {
     "dev:api": "pnpm --filter @pulsso/backend start:dev",
     "dev:landing": "pnpm --filter @pulsso/landing dev",
+    "desktop": "pnpm --filter @pulsso/desktop start",
+    "desktop:dist": "pnpm --filter @pulsso/desktop run dist",
     "dev:web": "pnpm --filter @pulsso/frontend dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",

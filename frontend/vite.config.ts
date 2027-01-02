@@ -9,8 +9,8 @@ export default defineConfig(({ mode }) => ({
     react(),
     tailwindcss(),
     VitePWA({
-      // En la app de Android (modo "mobile") los archivos ya van dentro del APK: sin service worker
-      disable: mode === 'mobile',
+      // En las apps de Android ("mobile") y de escritorio ("desktop") los archivos ya van dentro: sin service worker
+      disable: mode === 'mobile' || mode === 'desktop',
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {

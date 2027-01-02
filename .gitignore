@@ -7,5 +7,8 @@ coverage
 !.env.example
 # Build de Android: solo la URL pública de la API, sin secretos
 !.env.mobile
+!.env.desktop
+# Instaladores de la app de escritorio
+desktop/release
 *.log
 .DS_Store

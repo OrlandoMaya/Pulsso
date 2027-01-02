@@ -5,12 +5,12 @@ import { cn } from '@pulsso/ui/utils'
 // Lo sirve nginx (frontend/downloads, generado con pnpm android:apk); no pasa por la API
 const APK_URL = '/downloads/pulsso.apk'
 
-/** Dentro de la propia app de Android no tiene sentido ofrecer la descarga */
-const inNativeApp = Capacitor.isNativePlatform()
+/** Dentro de las apps de Android y de escritorio no se ofrece la descarga (ni hay servidor que la sirva) */
+const inApp = Capacitor.isNativePlatform() || import.meta.env.MODE === 'desktop'
 
 /** Enlace discreto para las pantallas sin sesión */
 export function DownloadAppLink({ className }: { className?: string }) {
-  if (inNativeApp) return null
+  if (inApp) return null
   return (
     <a
       href={APK_URL}
@@ -28,7 +28,7 @@ export function DownloadAppLink({ className }: { className?: string }) {
 
 /** Tarjeta para la barra lateral */
 export function DownloadAppCard() {
-  if (inNativeApp) return null
+  if (inApp) return null
   return (
     <a
       href={APK_URL}

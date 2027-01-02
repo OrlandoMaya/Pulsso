@@ -7,6 +7,7 @@ Monorepo con **pnpm workspaces**:
 ```
 backend/    # API: NestJS + MongoDB Atlas (Mongoose) + JWT
 frontend/   # App: React 19 + Vite + Tailwind v4 + shadcn/ui
+desktop/    # App de escritorio: Electron con la web y la API dentro (no necesita servidor)
 landing/    # Portafolio público: Astro + Three.js + GSAP (textos en src/data/site.ts)
 packages/ui # Tema, letras y componentes compartidos por la app y la landing
 ```
@@ -109,6 +110,33 @@ Construir por separado:
 docker build -f backend/Dockerfile -t pulsso-backend .
 docker build -f frontend/Dockerfile -t pulsso-frontend .
 ```
+
+## App de escritorio (sin servidor)
+
+`desktop/` es una app de Electron que lleva dentro la web y la API y se conecta directo a MongoDB Atlas: no hace
+falta VPS ni dominio. Los datos siguen en Atlas, así que se ven la misma cuenta y el mismo calendario en cada equipo
+donde se instale. Necesita internet (salvo con un MongoDB instalado en el propio equipo).
+
+```bash
+pnpm install
+pnpm desktop        # la abre sin instalar
+pnpm desktop:dist   # crea el instalador en desktop/release/
+```
+
+El instalador sale para el sistema donde se compila: `.exe` en Windows, `.dmg` en Mac y `.AppImage` en Linux. No va
+firmado: en Windows, SmartScreen avisa al instalarlo (*Más información → Ejecutar de todas formas*).
+
+La primera vez pide la cadena de conexión: pega la `MONGODB_URI` de `backend/.env` del servidor.
+
+- **Antes de apagar el VPS**, guarda su `backend/.env` y, en Atlas → **Network Access**, permite la IP de tu casa. Si
+  tu proveedor la cambia, `0.0.0.0/0` permite cualquiera; en ese caso la base queda protegida solo por su usuario y
+  contraseña, que deben ser largos.
+- La conexión se guarda cifrada con el llavero del sistema (en Linux sin llavero, sin cifrar) y da acceso a **toda** la
+  base: instala la app solo en equipos de confianza. Se cambia en el menú *Pulsso → Cambiar conexión…* (tecla Alt).
+- "¿Olvidaste tu contraseña?" no manda correo: abre directamente la pantalla para elegir otra.
+- La app de Android y la web dependen del servidor: dejan de funcionar al apagarlo.
+- Para una versión nueva, sube `version` en `desktop/package.json`, crea el instalador e instálalo encima.
+- Si algo falla, el registro de la API está en *Pulsso → Abrir carpeta de registros* (`api.log`).
 
 ## App móvil
 

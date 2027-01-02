@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pulsso</title>
+    <link rel="stylesheet" href="/setup.css" />
+  </head>
+  <body>
+    <main id="connecting" hidden>
+      <div class="spinner"></div>
+      <h1>Conectando…</h1>
+      <p>Abriendo tu calendario.</p>
+    </main>
+    <main id="setup" hidden>
+      <h1>Conecta tu base de datos</h1>
+      <p>
+        Pega la cadena de conexión de MongoDB. Si ya usabas Pulsso, es la línea <code>MONGODB_URI</code> del archivo
+        <code>backend/.env</code> de tu servidor: así verás tu misma cuenta y tus datos.
+      </p>
+      <form id="form">
+        <label for="uri">Cadena de conexión</label>
+        <textarea
+          id="uri"
+          rows="4"
+          spellcheck="false"
+          placeholder="mongodb+srv://usuario:contraseña@cluster.mongodb.net/pulsso"
+        ></textarea>
+        <p id="error" role="alert" hidden></p>
+        <button type="submit">Conectar</button>
+        <button type="button" id="retry" class="secondary" hidden>Usar la conexión guardada</button>
+      </form>
+      <p class="note">Se guarda solo en este equipo.</p>
+    </main>
+    <script src="/setup.js"></script>
+  </body>
+</html>

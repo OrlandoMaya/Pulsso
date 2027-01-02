@@ -1,0 +1,22 @@
+{
+  "name": "@pulsso/desktop",
+  "productName": "Pulsso",
+  "version": "1.0.0",
+  "description": "Tu semana, tus rutinas, tus finanzas. Todo en un solo lugar.",
+  "author": "Pulsso",
+  "private": true,
+  "main": "dist/main.cjs",
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "start": "pnpm bundle && electron .",
+    "dist": "pnpm bundle && electron-builder --publish never",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.2"
+  }
+}

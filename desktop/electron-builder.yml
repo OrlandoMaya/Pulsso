@@ -1,0 +1,28 @@
+appId: online.pulsso.desktop
+productName: Pulsso
+# Nombre de la carpeta de instalación y del ejecutable (sin el @pulsso/ del monorepo)
+extraMetadata:
+  name: pulsso
+directories:
+  output: release
+# Todo va empaquetado en dist/ (API incluida): no hacen falta node_modules
+files:
+  - dist/**
+  - package.json
+  - '!node_modules'
+icon: ../frontend/public/pwa-512x512.png
+artifactName: Pulsso-${version}-${os}-${arch}.${ext}
+# No se publica en ningún sitio ni hay módulos nativos que recompilar
+publish: null
+npmRebuild: false
+win:
+  target: nsis
+nsis:
+  oneClick: true
+  perMachine: false
+mac:
+  target: dmg
+  category: public.app-category.productivity
+linux:
+  target: AppImage
+  category: Office
